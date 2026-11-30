@@ -1,47 +1,63 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>ExcelFlow</title>
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='style.css') }}">
-</head>
-<body>
+{% extends "base.html" %}
 
-    <h1>ExcelFlow</h1>
-    <p>Excel-to-PostgreSQL Data Import Tool</p>
+{% block title %}ExcelFlow - Upload{% endblock %}
+
+{% block content %}
+
+<div class="steps">
+    <div class="step active">1. Upload</div>
+    <div class="step">2. Mapping</div>
+    <div class="step">3. Validation</div>
+    <div class="step">4. Import</div>
+</div>
+
+<div class="panel">
 
     <h2>Upload Excel Spreadsheet</h2>
 
+    <p>
+        Select an Excel spreadsheet to begin importing
+        your data into PostgreSQL.
+    </p>
+
     <form method="POST" enctype="multipart/form-data">
-        <input type="file" name="file" accept=".xlsx" required>
-        <button type="submit">Upload</button>
+
+        <div class="upload-area">
+            <h3>Select an Excel File</h3>
+
+            <p>Supported format: .xlsx | Maximum size: 5 MB</p>
+
+            <input type="file"
+                   name="file"
+                   accept=".xlsx"
+                   required>
+        </div>
+
+        <button type="submit">Upload Spreadsheet</button>
+
     </form>
 
     {% if error %}
-        <p class="error">{{ error }}</p>
+        <div class="message-error">{{ error }}</div>
     {% endif %}
 
-    {% if columns %}
-        <h2>Upload Successful!</h2>
+</div>
 
-        <p>
-            <a href="{{ url_for('mapping') }}">
-                <button type="button">Continue to Column Mapping</button>
-            </a>
-        </p>
+{% if columns %}
 
-        <p><strong>File:</strong> {{ filename }}</p>
+<div class="panel">
 
-        <h3>Detected Columns</h3>
-        <ul>
-            {% for column in columns %}
-                <li>{{ column }}</li>
-            {% endfor %}
-        </ul>
+    <div class="message-success">
+        Spreadsheet uploaded successfully!
+    </div>
 
-        <h3>Data Preview (First 5 Rows)</h3>
+    <p><strong>File:</strong> {{ filename }}</p>
 
+    <p><strong>Detected Columns:</strong> {{ columns | length }}</p>
+
+    <h3>Data Preview (First 5 Rows)</h3>
+
+    <div class="table-container">
         <table>
             <thead>
                 <tr>
@@ -50,6 +66,7 @@
                     {% endfor %}
                 </tr>
             </thead>
+
             <tbody>
                 {% for row in preview %}
                     <tr>
@@ -60,7 +77,14 @@
                 {% endfor %}
             </tbody>
         </table>
-    {% endif %}
+    </div>
 
-</body>
-</html>
+    <a class="button" href="{{ url_for('mapping') }}">
+        Continue to Column Mapping
+    </a>
+
+</div>
+
+{% endif %}
+
+{% endblock %}

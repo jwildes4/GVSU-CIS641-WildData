@@ -1,20 +1,31 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>ExcelFlow - Results</title>
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='style.css') }}">
-</head>
-<body>
+{% extends "base.html" %}
 
-    <h1>ExcelFlow</h1>
+{% block title %}ExcelFlow - Results{% endblock %}
+
+{% block content %}
+
+<div class="steps">
+    <div class="step completed">1. Upload</div>
+    <div class="step completed">2. Mapping</div>
+
+    <div class="step {{ 'completed' if imported else 'active' }}">
+        3. Validation
+    </div>
+
+    <div class="step {{ 'active' if imported else '' }}">
+        4. Import
+    </div>
+</div>
+
+<div class="panel">
 
     {% if imported %}
 
         <h2>Database Import Results</h2>
 
-        <h3 class="success">Import Successful!</h3>
+        <div class="message-success">
+            Import Successful!
+        </div>
 
         <div class="summary">
             <div class="summary-card">
@@ -33,12 +44,13 @@
         <h2>Data Validation Results</h2>
 
         {% if error %}
-            <p class="error">{{ error }}</p>
+            <div class="message-error">{{ error }}</div>
         {% endif %}
 
         {% if results %}
 
             <div class="summary">
+
                 <div class="summary-card">
                     <h3>Total Records</h3>
                     <p>{{ results.total_rows }}</p>
@@ -53,36 +65,37 @@
                     <h3>Invalid Records</h3>
                     <p class="error">{{ results.invalid_rows }}</p>
                 </div>
+
             </div>
 
             {% if results.errors %}
 
-                <h3 class="error">Validation Failed</h3>
+                <div class="message-error">
+                    Validation Failed. Please correct the
+                    following errors and upload your spreadsheet again.
+                </div>
 
-                <p>
-                    Please correct the following errors and
-                    upload your spreadsheet again.
-                </p>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Excel Row</th>
+                                <th>Database Field</th>
+                                <th>Error Description</th>
+                            </tr>
+                        </thead>
 
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Excel Row</th>
-                            <th>Database Field</th>
-                            <th>Error Description</th>
-                        </tr>
-                    </thead>
-
-                    <tbody>
-                        {% for error in results.errors %}
-                        <tr>
-                            <td>{{ error.row }}</td>
-                            <td>{{ error.field }}</td>
-                            <td>{{ error.message }}</td>
-                        </tr>
-                        {% endfor %}
-                    </tbody>
-                </table>
+                        <tbody>
+                            {% for error in results.errors %}
+                            <tr>
+                                <td>{{ error.row }}</td>
+                                <td>{{ error.field }}</td>
+                                <td>{{ error.message }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
 
                 <p class="error">
                     Import cannot proceed until all errors
@@ -91,18 +104,18 @@
 
             {% else %}
 
-                <h3 class="success">Validation Successful!</h3>
-
-                <p>
-                    All records passed validation and are
+                <div class="message-success">
+                    Validation Successful! All records are
                     ready for database import.
-                </p>
+                </div>
 
                 <form method="POST"
                       action="{{ url_for('import_data') }}">
+
                     <button type="submit">
                         Import into PostgreSQL
                     </button>
+
                 </form>
 
             {% endif %}
@@ -116,8 +129,11 @@
     {% endif %}
 
     <p>
-        <a href="{{ url_for('index') }}">Upload Another Spreadsheet</a>
+        <a class="button" href="{{ url_for('index') }}">
+            Upload Another Spreadsheet
+        </a>
     </p>
 
-</body>
-</html>
+</div>
+
+{% endblock %}

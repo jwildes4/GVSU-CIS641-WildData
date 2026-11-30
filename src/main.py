@@ -3,13 +3,11 @@ import uuid
 from pathlib import Path
 import psycopg
 
-import pandas as pd
 from flask import Flask, render_template, request, redirect, url_for, session
 from werkzeug.exceptions import RequestEntityTooLarge
 from dotenv import load_dotenv
 
 from database import (
-    get_connection,
     get_existing_customer_ids,
     import_customers
 )
@@ -101,7 +99,7 @@ def mapping():
     excel_columns = df.columns.astype(str).tolist()
 
     # Automatically suggest matching names where possible
-    suggested_mapping = {
+    suggested_mapping = session.get("column_mapping") or {
         field: field if field in excel_columns else ""
         for field in DATABASE_FIELDS
     }
@@ -253,22 +251,6 @@ def import_data():
         imported=True,
         imported_count=imported_count
     )
-
-
-# Route for testing the database connection
-@app.route("/test-db")
-def test_db():
-    try:
-        with get_connection() as conn:
-            with conn.cursor() as cur:
-                cur.execute("SELECT COUNT(*) FROM customers")
-                count = cur.fetchone()[0]
-
-        return f"Database connected successfully! Customers: {count}"
-
-    except Exception:
-        app.logger.exception("Database connection test failed")
-        return "Database connection failed. Check the Flask terminal.", 500
 
 
 @app.errorhandler(RequestEntityTooLarge)

@@ -1,83 +1,97 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>ExcelFlow - Column Mapping</title>
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='style.css') }}">
-</head>
-<body>
+{% extends "base.html" %}
 
-    <h1>ExcelFlow</h1>
+{% block title %}ExcelFlow - Column Mapping{% endblock %}
+
+{% block content %}
+
+<div class="steps">
+    <div class="step completed">1. Upload</div>
+    <div class="step active">2. Mapping</div>
+    <div class="step">3. Validation</div>
+    <div class="step">4. Import</div>
+</div>
+
+<div class="panel">
+
     <h2>Column Mapping</h2>
 
-    <p>Match each PostgreSQL field to a column from your Excel file.</p>
+    <p>
+        Match each PostgreSQL field to the corresponding
+        column in your Excel spreadsheet.
+    </p>
 
     {% if errors %}
-        {% for error in errors %}
-            <p class="error">{{ error }}</p>
-        {% endfor %}
-    {% endif %}
-
-    {% if success %}
-        <h3 class="success">
-            Column Mapping Saved Successfully!
-        </h3>
-
-        <p>Your selections are ready for data validation.</p>
-
-        <form method="POST" action="{{ url_for('validate') }}">
-            <button type="submit">Validate Data</button>
-        </form>
+        <div class="message-error">
+            {% for error in errors %}
+                <p>{{ error }}</p>
+            {% endfor %}
+        </div>
     {% endif %}
 
     <form method="POST">
 
-        <table>
-            <thead>
-                <tr>
-                    <th>PostgreSQL Field</th>
-                    <th>Excel Column</th>
-                </tr>
-            </thead>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>PostgreSQL Field</th>
+                        <th>Excel Column</th>
+                    </tr>
+                </thead>
 
-            <tbody>
-                {% for field in database_fields %}
-                <tr>
-                    <td>
-                        {{ field }}
-                        {% if field in required_fields %}
-                            <strong>(Required)</strong>
-                        {% endif %}
-                    </td>
+                <tbody>
+                    {% for field in database_fields %}
+                    <tr>
+                        <td>
+                            {{ field }}
 
-                    <td>
-                        <select name="{{ field }}">
-                            <option value="">-- Not Mapped --</option>
+                            {% if field in required_fields %}
+                                <strong>(Required)</strong>
+                            {% endif %}
+                        </td>
 
-                            {% for column in excel_columns %}
-                                <option value="{{ column }}"
-                                    {% if selected_mapping[field] == column %}
-                                        selected
-                                    {% endif %}>
-                                    {{ column }}
+                        <td>
+                            <select name="{{ field }}">
+                                <option value="">
+                                    -- Not Mapped --
                                 </option>
-                            {% endfor %}
-                        </select>
-                    </td>
-                </tr>
-                {% endfor %}
-            </tbody>
-        </table>
 
-        <br>
+                                {% for column in excel_columns %}
+                                    <option value="{{ column }}"
+                                        {% if selected_mapping[field] == column %}
+                                            selected
+                                        {% endif %}>
+                                        {{ column }}
+                                    </option>
+                                {% endfor %}
+                            </select>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
 
         <button type="submit">Save Column Mapping</button>
+
     </form>
+
+    {% if success %}
+
+        <div class="message-success">
+            Column mapping saved successfully!
+        </div>
+
+        <form method="POST" action="{{ url_for('validate') }}">
+            <button type="submit">Validate Data</button>
+        </form>
+
+    {% endif %}
 
     <p>
         <a href="{{ url_for('index') }}">Back to Upload</a>
     </p>
 
-</body>
-</html>
+</div>
+
+{% endblock %}
