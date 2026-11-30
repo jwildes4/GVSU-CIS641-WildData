@@ -1,13 +1,18 @@
 import os
 import uuid
 from pathlib import Path
+import psycopg
 
 import pandas as pd
 from flask import Flask, render_template, request, redirect, url_for, session
 from werkzeug.exceptions import RequestEntityTooLarge
 from dotenv import load_dotenv
 
-from database import get_connection
+from database import (
+    get_connection,
+    get_existing_customer_ids,
+    import_customers
+)
 from spreadsheet import read_spreadsheet
 from mapping import DATABASE_FIELDS, REQUIRED_FIELDS, validate_mapping
 from validation import validate_data
@@ -156,7 +161,8 @@ def validate():
     try:
         df = read_spreadsheet(file_path)
 
-        results = validate_data(df, column_mapping)
+        existing_ids = get_existing_customer_ids()
+        results = validate_data(df, column_mapping, existing_ids)
 
         return render_template(
             "results.html",
@@ -170,6 +176,83 @@ def validate():
             "results.html",
             error="Unable to validate spreadsheet data."
         ), 500
+
+
+# Route for importing the validated data
+@app.route("/import", methods=["POST"])
+def import_data():
+    upload_id = session.get("upload_id")
+    column_mapping = session.get("column_mapping")
+
+    if not upload_id or not column_mapping:
+        return redirect(url_for("index"))
+
+    file_path = UPLOAD_DIR / f"{upload_id}.xlsx"
+
+    if not file_path.exists():
+        return redirect(url_for("index"))
+
+    try:
+        df = read_spreadsheet(file_path)
+
+        # Recheck the column mapping
+        excel_columns = df.columns.astype(str).tolist()
+        mapping_errors = validate_mapping(
+            column_mapping, excel_columns
+        )
+
+        if mapping_errors:
+            return render_template(
+                "results.html",
+                error="Invalid column mapping. Please review your selections."
+            ), 400
+
+        # Revalidate data before importing
+        existing_ids = get_existing_customer_ids()
+        results = validate_data(
+            df, column_mapping, existing_ids
+        )
+
+        if results["errors"]:
+            return render_template(
+                "results.html",
+                results=results
+            )
+
+        # Import validated records into PostgreSQL
+        imported_count = import_customers(
+            results["valid_records"]
+        )
+
+    except psycopg.errors.UniqueViolation:
+        return render_template(
+            "results.html",
+            error="A customer ID already exists. No records were imported."
+        ), 409
+
+    except Exception:
+        app.logger.exception("Database import failed")
+
+        return render_template(
+            "results.html",
+            error="Import failed. No records were imported."
+        ), 500
+
+    # Clear session data after successful import
+    session.pop("upload_id", None)
+    session.pop("column_mapping", None)
+
+    # Remove the temporary uploaded file
+    try:
+        file_path.unlink(missing_ok=True)
+    except OSError:
+        app.logger.warning("Unable to remove temporary upload.")
+
+    return render_template(
+        "results.html",
+        imported=True,
+        imported_count=imported_count
+    )
 
 
 # Route for testing the database connection

@@ -17,7 +17,9 @@ def parse_integer(value):
     return int(number)
 
 
-def validate_data(df, column_mapping):
+# Validate column mapping and report errors
+def validate_data(df, column_mapping, existing_ids=None):
+    existing_ids = set(existing_ids or [])
     errors = []
     valid_records = []
     seen_ids = set()
@@ -54,9 +56,12 @@ def validate_data(df, column_mapping):
                         )
 
                     if value in seen_ids:
-                        raise ValueError("Duplicate customer ID.")
+                        raise ValueError("Duplicate customer ID in spreadsheet.")
 
                     seen_ids.add(value)
+
+                    if value in existing_ids:
+                        raise ValueError("Customer ID already exists in database.")
 
                 elif field in ["first_name", "last_name"]:
                     if not isinstance(value, str):
