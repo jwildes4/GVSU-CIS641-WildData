@@ -20,8 +20,15 @@
     {% endif %}
 
     {% if success %}
-        <h3>Column Mapping Saved Successfully!</h3>
-        <p class="success">Your selections are ready for data validation.</p>
+        <h3 class="success">
+            Column Mapping Saved Successfully!
+        </h3>
+
+        <p>Your selections are ready for data validation.</p>
+
+        <form method="POST" action="{{ url_for('validate') }}">
+            <button type="submit">Validate Data</button>
+        </form>
     {% endif %}
 
     <form method="POST">

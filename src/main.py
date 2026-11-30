@@ -10,6 +10,7 @@ from dotenv import load_dotenv
 from database import get_connection
 from spreadsheet import read_spreadsheet
 from mapping import DATABASE_FIELDS, REQUIRED_FIELDS, validate_mapping
+from validation import validate_data
 
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
@@ -23,6 +24,7 @@ UPLOAD_DIR = PROJECT_ROOT / "uploads"
 UPLOAD_DIR.mkdir(exist_ok=True)
 
 
+# Route for main web interactions
 @app.route("/", methods=["GET", "POST"])
 def index():
     if request.method == "POST":
@@ -76,6 +78,7 @@ def index():
     return render_template("index.html")
 
 
+# Route for column mapping
 @app.route("/mapping", methods=["GET", "POST"])
 def mapping():
     upload_id = session.get("upload_id")
@@ -136,6 +139,40 @@ def mapping():
     )
 
 
+# Route for mapping data validation
+@app.route("/validate", methods=["POST"])
+def validate():
+    upload_id = session.get("upload_id")
+    column_mapping = session.get("column_mapping")
+
+    if not upload_id or not column_mapping:
+        return redirect(url_for("index"))
+
+    file_path = UPLOAD_DIR / f"{upload_id}.xlsx"
+
+    if not file_path.exists():
+        return redirect(url_for("index"))
+
+    try:
+        df = read_spreadsheet(file_path)
+
+        results = validate_data(df, column_mapping)
+
+        return render_template(
+            "results.html",
+            results=results
+        )
+
+    except Exception:
+        app.logger.exception("Data validation failed")
+
+        return render_template(
+            "results.html",
+            error="Unable to validate spreadsheet data."
+        ), 500
+
+
+# Route for testing the database connection
 @app.route("/test-db")
 def test_db():
     try:
