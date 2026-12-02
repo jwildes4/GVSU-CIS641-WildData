@@ -365,4 +365,4 @@ Future versions could expand the functionality to support multiple destination t
 ### Project Documentation
 
 - [Project Proposal](docs/proposal.md)
-- [Software Requirements Specification Original](docs/software_requirements_specification.md)
+- [Software Requirements Specification - Original](docs/software_requirements_specification.md)
