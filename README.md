@@ -286,8 +286,6 @@ ORDER BY created_timestamp DESC, customer_id ASC;
 GVSU-CIS641-WildData/
 ├── artifacts/
 ├── docs/
-│   ├── proposal.md
-│   └── software_requirements_specification.md
 ├── sample_data/
 │   ├── customers.xlsx
 │   └── invalid_customers.xlsx
@@ -352,7 +350,19 @@ Future versions could expand the functionality to support multiple destination t
 
 ### System Design Artifacts
 
+- [Activity Diagram 1 - Week 4](artifacts/activity_diagram_1_week4.png)
+- [Activity Diagram 2 - Week 4](artifacts/activity_diagram_2_week4.png)
+- [Class Diagram - Final](artifacts/class_diagram_final.png)
+- [Class Diagram - Week 5](artifacts/class_diagram_week5.png)
+- [CRC Card - Week 5](artifacts/crc_card_week5.png)
+- [Object Diagram - Final](artifacts/object_diagram_final.png)
+- [One Class Details - Week 10](artifacts/one_class_details_week10.pdf)
+- [Sample System Request - Week 3](artifacts/sample_system_request_week3.pdf)
+- [Sequence Diagram - Week 6](artifacts/sequence_diagram_week6.png)
+- [State Machine Diagram - Week 6](artifacts/state_machine_diagram_week6.png)
+- [Use Case Diagrams - Week 4](artifacts/use_case_diagrams_week4.png)
+
 ### Project Documentation
 
-- [Original Project Proposal](docs/proposal.md)
-- [Software Requirements Specification](docs/software_requirements_specification.md)
+- [Project Proposal](docs/proposal.md)
+- [Software Requirements Specification Original](docs/software_requirements_specification.md)
