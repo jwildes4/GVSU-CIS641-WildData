@@ -348,7 +348,7 @@ Future versions could expand the functionality to support multiple destination t
 
 ## Artifacts & Documents
 
-### System Design Artifacts
+### System Analysis & Design Artifacts
 
 - [Activity Diagram 1 - Week 4](artifacts/activity_diagram_1_week4.png)
 - [Activity Diagram 2 - Week 4](artifacts/activity_diagram_2_week4.png)
