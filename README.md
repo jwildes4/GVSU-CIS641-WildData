@@ -352,6 +352,7 @@ Future versions could expand the functionality to support multiple destination t
 
 - [Activity Diagram 1 - Week 4](artifacts/activity_diagram_1_week4.png)
 - [Activity Diagram 2 - Week 4](artifacts/activity_diagram_2_week4.png)
+- [All Class Details - Final](../artifacts/all_class_details_hw5.pdf)
 - [Class Diagram - Final](artifacts/class_diagram_final.png)
 - [Class Diagram - Week 5](artifacts/class_diagram_week5.png)
 - [CRC Card - Week 5](artifacts/crc_card_week5.png)
