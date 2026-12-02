@@ -361,9 +361,11 @@ Future versions could expand the functionality to support multiple destination t
 - [Sample System Request - Week 3](artifacts/sample_system_request_week3.pdf)
 - [Sequence Diagram - Week 6](artifacts/sequence_diagram_week6.png)
 - [State Machine Diagram - Week 6](artifacts/state_machine_diagram_week6.png)
+- [Use Case Diagrams - Final](artifacts/use_case_diagrams_final.png)
 - [Use Case Diagrams - Week 4](artifacts/use_case_diagrams_week4.png)
 
 ### Project Documentation
 
 - [Project Proposal](docs/proposal.md)
+- [Software Requirements Specification - Final](docs/software_requirements_specification_final.md)
 - [Software Requirements Specification - Original](docs/software_requirements_specification.md)
