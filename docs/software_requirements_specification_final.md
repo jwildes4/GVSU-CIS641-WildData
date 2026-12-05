@@ -160,7 +160,7 @@ The following table shows traceability between the classes from the final ExcelF
 The following table shows traceability between the activities from the final ExcelFlow activity diagrams (1 & 2) and the functional and non-functional requirements that they support.
 
 | Artifact ID | Artifact Name | Requirement ID |
-| :-------------: | :----------: | :----------: |
+| :---: | --- | --- |
 | [ActivityDiagram1](../artifacts/activity_diagram1_final.png) | Map Columns to Database Fields | FR1-5, FR7-8, NFR5, NFR8 |
 | [ActivityDiagram2](../artifacts/activity_diagram2_final.png) | Validate Data and Import | FR9-20, NFR4-5, NFR10-11 |
 
