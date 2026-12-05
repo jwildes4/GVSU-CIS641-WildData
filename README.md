@@ -350,8 +350,10 @@ Future versions could expand the functionality to support multiple destination t
 
 ### System Analysis & Design Artifacts
 
-- [Activity Diagram 1 - Week 4](artifacts/activity_diagram_1_week4.png)
-- [Activity Diagram 2 - Week 4](artifacts/activity_diagram_2_week4.png)
+- [Activity Diagram 1 - Final](artifacts/activity_diagram1_final.png)
+- [Activity Diagram 1 - Week 4](artifacts/activity_diagram1_week4.png)
+- [Activity Diagram 2 - Final](artifacts/activity_diagram2_final.png)
+- [Activity Diagram 2 - Week 4](artifacts/activity_diagram2_week4.png)
 - [All Class Details - Final](artifacts/all_class_details_hw5.pdf)
 - [Class Diagram - Final](artifacts/class_diagram_final.png)
 - [Class Diagram - Week 5](artifacts/class_diagram_week5.png)
