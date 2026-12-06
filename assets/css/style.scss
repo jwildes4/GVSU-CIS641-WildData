@@ -6,7 +6,7 @@
 
 // Responsive page content
 .wrapper {
-    width: 40%;
+    width: 50%;
     max-width: 1200px;
 }
 
@@ -19,9 +19,9 @@ section {
 // Responsive nav sidebar
 nav {
     width: 15%;
-    left: 1%;
+    left: 10%;
     margin-left: 0;
-    max-height: 65vh;
+    max-height: calc(100vh - 280px);
     overflow-y: auto;
     overflow-x: hidden;
 }
@@ -29,7 +29,7 @@ nav {
 // Align footer with sidebar
 footer {
     width: 15%;
-    left: 1%;
+    left: 10%;
     margin-left: 0;
 }
 
@@ -92,5 +92,16 @@ nav ul li.tag-h4 {
         position: static;
         width: auto;
         margin-left: 0;
+    }
+}
+
+// Prevent footer overlap on shorter screens
+@media screen and (max-height: 800px) {
+    footer {
+        display: none;
+    }
+
+    nav {
+        max-height: calc(100vh - 200px);
     }
 }
