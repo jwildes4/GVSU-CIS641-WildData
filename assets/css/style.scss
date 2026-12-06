@@ -3,11 +3,12 @@
 
 @import "{{ site.theme }}";
 
-
 // Responsive page content
 .wrapper {
-    width: 50%;
+    width: 55%;
     max-width: 1200px;
+    margin-left: 28%;
+    margin-right: auto;
 }
 
 section {
@@ -18,25 +19,33 @@ section {
 
 // Responsive nav sidebar
 nav {
+    position: fixed;
     width: 15%;
     left: 10%;
-    margin-left: 0;
-    max-height: calc(100vh - 280px);
+    top: 180px;
+    bottom: 100px;
+    margin: 0;
+    max-height: none;
+    box-sizing: border-box;
     overflow-y: auto;
     overflow-x: hidden;
 }
 
 // Align footer with sidebar
 footer {
+    position: fixed;
     width: 15%;
     left: 10%;
-    margin-left: 0;
+    bottom: 20px;
+    margin: 0;
+    text-align: left;
 }
 
 // Left-align sidebar nav
 nav ul {
     text-align: left;
     padding-left: 0;
+    margin-bottom: 0;
 }
 
 nav ul li {
@@ -71,12 +80,25 @@ nav ul li.tag-h4 {
     padding-left: 45px;
 }
 
+// Maintain layout compatibility for smaller screens
+@media screen and (max-width: 1200px) {
+    .wrapper {
+        width: 68%;
+        margin-left: 28%;
+    }
 
-// Maintain layout compatability for smaller screens
+    nav, footer {
+        left: 3%;
+        width: 22%;
+    }
+}
+
+// Tablets and mobile screens
 @media screen and (max-width: 960px) {
     .wrapper {
         width: 95%;
         max-width: none;
+        margin: 0 auto;
     }
 
     section {
@@ -90,18 +112,23 @@ nav ul li.tag-h4 {
 
     footer {
         position: static;
+        display: block;
         width: auto;
-        margin-left: 0;
+        margin: 20px auto;
+        text-align: center;
     }
 }
 
-// Prevent footer overlap on shorter screens
-@media screen and (max-height: 800px) {
-    footer {
-        display: none;
-    }
+// Maintain navigation on shorter desktop screens
+@media screen and (max-height: 800px)
+    and (min-width: 961px) {
 
     nav {
-        max-height: calc(100vh - 200px);
+        top: 160px;
+        bottom: 120px;
+    }
+
+    footer {
+        bottom: 10px;
     }
 }
