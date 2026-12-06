@@ -3,8 +3,88 @@
 
 @import "{{ site.theme }}";
 
+
+// Expand page content
+.wrapper {
+    width: 1000px;
+}
+
+section {
+    width: 1000px;
+    box-sizing: border-box;
+}
+
+// Expand navigation sidebar
 nav {
+    width: 260px;
+    margin-left: -790px;
     max-height: 65vh;
     overflow-y: auto;
     overflow-x: hidden;
+}
+
+// Align footer with sidebar
+footer {
+    width: 260px;
+    margin-left: -790px;
+}
+
+// Left-align sidebar navigation
+nav ul {
+    text-align: left;
+    padding-left: 0;
+}
+
+nav ul li {
+    text-align: left;
+    padding-right: 0;
+}
+
+// Level 1 headings (#)
+nav ul li.tag-h1 {
+    font-size: 16px;
+    font-weight: bold;
+    padding-left: 0;
+}
+
+// Level 2 headings (##)
+nav ul li.tag-h2 {
+    font-size: 14px;
+    font-weight: 600;
+    padding-left: 15px;
+}
+
+// Level 3 headings (###)
+nav ul li.tag-h3 {
+    font-size: 13px;
+    font-weight: normal;
+    padding-left: 30px;
+}
+
+// Level 4 headings (####)
+nav ul li.tag-h4 {
+    font-size: 12px;
+    padding-left: 45px;
+}
+
+
+// Maintain layout compatability for smaller screens
+@media screen and (max-width: 1350px) {
+    .wrapper {
+        width: 90%;
+    }
+
+    section {
+        width: 100%;
+    }
+
+    nav {
+        display: none;
+    }
+
+    footer {
+        position: static;
+        width: auto;
+        margin-left: 0;
+    }
 }
