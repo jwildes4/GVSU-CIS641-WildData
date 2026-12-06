@@ -4,20 +4,23 @@
 @import "{{ site.theme }}";
 
 
-// Expand page content
+// Responsive page content
 .wrapper {
-    width: 900px;
+    width: 60%;
+    max-width: 1200px;
 }
 
 section {
-    width: 900px;
+    width: 100%;
     box-sizing: border-box;
+    overflow-wrap: break-word;
 }
 
-// Expand nav sidebar
+// Responsive nav sidebar
 nav {
-    width: 270px;
-    margin-left: -750px;
+    width: 15%;
+    left: 1%;
+    margin-left: 0;
     max-height: 65vh;
     overflow-y: auto;
     overflow-x: hidden;
@@ -25,8 +28,9 @@ nav {
 
 // Align footer with sidebar
 footer {
-    width: 270px;
-    margin-left: -750px;
+    width: 15%;
+    left: 1%;
+    margin-left: 0;
 }
 
 // Left-align sidebar nav
@@ -69,13 +73,15 @@ nav ul li.tag-h4 {
 
 
 // Maintain layout compatability for smaller screens
-@media screen and (max-width: 1350px) {
+@media screen and (max-width: 960px) {
     .wrapper {
-        width: 90%;
+        width: 95%;
+        max-width: none;
     }
 
     section {
         width: 100%;
+        margin-left: 0;
     }
 
     nav {
