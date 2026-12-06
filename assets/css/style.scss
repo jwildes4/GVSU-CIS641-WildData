@@ -6,18 +6,18 @@
 
 // Expand page content
 .wrapper {
-    width: 1000px;
+    width: 900px;
 }
 
 section {
-    width: 1000px;
+    width: 900px;
     box-sizing: border-box;
 }
 
-// Expand navigation sidebar
+// Expand nav sidebar
 nav {
-    width: 260px;
-    margin-left: -790px;
+    width: 270px;
+    margin-left: -750px;
     max-height: 65vh;
     overflow-y: auto;
     overflow-x: hidden;
@@ -25,11 +25,11 @@ nav {
 
 // Align footer with sidebar
 footer {
-    width: 260px;
-    margin-left: -790px;
+    width: 270px;
+    margin-left: -750px;
 }
 
-// Left-align sidebar navigation
+// Left-align sidebar nav
 nav ul {
     text-align: left;
     padding-left: 0;
