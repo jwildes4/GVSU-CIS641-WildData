@@ -227,6 +227,52 @@ If validation errors are identified, the system displays the affected spreadshee
 
 Users can then upload another spreadsheet to begin a new import.
 
+## Application Screenshots
+
+The following screenshots demonstrate the functionality of the ExcelFlow application throughout the spreadsheet upload, column mapping, data validation, and database import workflow.
+
+### Spreadsheet Upload
+
+The initial ExcelFlow interface allows users to select and upload an Excel spreadsheet.
+
+![Spreadsheet Upload](assets/screenshots/spreadsheet_upload.png)
+
+### Spreadsheet Data Preview
+
+ExcelFlow detects the spreadsheet column headers and displays a preview of the uploaded data.
+
+![Spreadsheet Data Preview](assets/screenshots/data_preview.png)
+
+### Column Mapping
+
+Users map spreadsheet columns to the corresponding PostgreSQL database fields before going to data validation.
+
+![Column Mapping](assets/screenshots/column_mapping.png)
+
+### Successful Data Validation
+
+ExcelFlow displays validation results and record counts, allowing the import to proceed when all records are valid.
+
+![Successful Validation](assets/screenshots/validation_success.png)
+
+### Data Validation Errors
+
+ExcelFlow identifies invalid records and provides detailed error messages while preventing invalid database imports.
+
+![Validation Errors](assets/screenshots/validation_errors.png)
+
+### Successful Database Import
+
+ExcelFlow confirms a successful database import and displays the number of imported customer records.
+
+![Successful Import](assets/screenshots/import_success.png)
+
+### PostgreSQL Database Records
+
+The imported customer records are stored in PostgreSQL with automatically generated creation timestamps.
+
+![PostgreSQL Database Records](assets/screenshots/database_records.png)
+
 ## Testing
 
 ### Automated Testing
@@ -285,6 +331,7 @@ ORDER BY created_timestamp DESC, customer_id ASC;
 ```text
 GVSU-CIS641-WildData/
 ├── artifacts/
+├── assets/
 ├── docs/
 ├── sample_data/
 │   ├── customers.xlsx
@@ -321,6 +368,7 @@ GVSU-CIS641-WildData/
 | Directory | Description |
 |---|---|
 | artifacts/ | System analysis and design artifacts |
+| assets/ | GitHub page SCSS and application screenshots |
 | docs/ | Project documentation and software requirements |
 | sample_data/ | Sample spreadsheets for application testing |
 | sql/ | PostgreSQL database setup script |
