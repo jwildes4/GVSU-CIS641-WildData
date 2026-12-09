@@ -92,9 +92,33 @@ pip install -r requirements.txt
 
 ### 4. Configure PostgreSQL
 
-Ensure that PostgreSQL is installed and running
+Ensure that PostgreSQL is installed and running on your local machine.
 
-Connect to PostgreSQL using an admin account and execute the following SQL statements separately:
+If PostgreSQL is not already installed, refer to the following resources for installation and initial configuration:
+
+- [PostgreSQL Downloads & Installation](https://www.postgresql.org/download/)
+- [PostgreSQL Getting Started Guide](https://www.postgresql.org/docs/current/tutorial-start.html)
+- [pgAdmin Documentation](https://www.pgadmin.org/docs/pgadmin4/latest/) (optional graphical database management tool)
+
+Once PostgreSQL is installed and running, connect to the PostgreSQL server using an administrative account (typically `postgres`). This can be done using pgAdmin's Query Tool or the PostgreSQL command-line interface (`psql`).
+
+For example, using the command-line interface:
+
+**Linux or WSL:**
+
+```bash
+sudo -u postgres psql
+```
+
+**Windows (with psql available in PATH):**
+
+```powershell
+psql -h localhost -U postgres
+```
+
+These commands assume a standard local PostgreSQL installation. Adjust the connection settings if your installation uses a different configuration.
+
+Once connected, execute the following SQL statements separately to create the database user and database required by ExcelFlow:
 
 ```sql
 CREATE USER excelflow_user WITH PASSWORD '<password>';
