@@ -89,7 +89,7 @@ The organization's existing Excel-based data preparation process should be revie
 
 The organization's database administrators should review the PostgreSQL destination table, field definitions, data constraints, and database access requirements. ExcelFlow should initially be configured to connect to a development (non-production) PostgreSQL database so that testing can be done without affecting existing business records.
 
-The application should be evaluated alongside the organization's existing reporting tools, database management processes, and downstream applications. Database admins should verify that imported records remain compatible with existing queries, reports, and business processes.
+The application should be evaluated alongside the organization's existing reporting tools, database management processes, and downstream applications. Database administrators should verify that imported records remain compatible with existing queries, reports, and business processes.
 
 Because the current version of ExcelFlow is a local minimum viable product (MVP), additional deployment considerations need to be addressed before organization-wide production use. These considerations would be user authentication, authorization, secure communication, database access controls, and organizational data policies.
 
@@ -97,7 +97,7 @@ Because the current version of ExcelFlow is a local minimum viable product (MVP)
 
 ExcelFlow should initially be introduced to a small group of employees that handle the importing of customer data. During the pilot phase, employees should use representative spreadsheets in a controlled testing environment and compare the results against the organization's existing manual import process.
 
-The pilot should look at import accuracy, validation effectiveness, processing time, ease of use, and employee satisfaction. Any discrepancies found between expected and actual results should be documented and investigated further before expanding adoption.
+The pilot should evaluate import accuracy, validation effectiveness, processing time, ease of use, and employee satisfaction. Any discrepancies found between expected and actual results should be documented and investigated further before expanding adoption.
 
 After successful pilot testing and completion of the required production deployment controls, the organization can then gradually introduce ExcelFlow to more people. The existing manual import process should stay available during the transition as a temporary fall-back option in case significant issues come up.
 
@@ -105,7 +105,7 @@ After successful pilot testing and completion of the required production deploym
 
 The organization should come up with a defined process for reporting application issues. Employees should submit identified problems through an existing help desk or issue-tracking system, including a description of the problem, relevant error messages, and the steps required to reproduce the issue.
 
-Reported issues should be categorized according to their severity and business impact. Issues involving incorrect database records, failed transactions, or potential data loss should receive the highest priority. Minor usability concerns and enhancement requests can be addressed through planned maintenance activities. Developers or certain app support personnel should investigate reported issues, make corrections, and verify that the corrections do not negatively affect existing functionality. Automated unit tests and manual end-to-end testing should be done before releasing updated versions of the app.
+Reported issues should be categorized according to their severity and business impact. Issues involving incorrect database records, failed transactions, or potential data loss should receive the highest priority. Minor usability concerns and enhancement requests can be addressed through planned maintenance activities. Developers or designated app support personnel should investigate reported issues, make corrections, and verify that the corrections do not negatively affect existing functionality. Automated unit tests and manual end-to-end testing should be done before releasing updated versions of the app.
 
 Also, employees should be notified when reported issues have been resolved; they should be provided with updated documentation or training when changes affect their workflow.
 
@@ -166,7 +166,7 @@ The following table shows traceability between the activities from the final Exc
 
 ## Requirements Not Linked to an Artifact
 
-The following requirements are implemented in ExcelFlow but are not actually represented in the use case, class, or activity diagrams. These requirements mainly deal with UI consistency, app presentation, and automated testing.
+The following requirements are implemented in ExcelFlow but are not explicitly represented in the use case, class, or activity diagrams. These requirements mainly deal with UI consistency, app presentation, and automated testing.
 
 | Requirement ID | Requirement Summary | Artifact |
 | :---: | --- | :---: |
